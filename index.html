@@ -140,7 +140,7 @@ function bubble(m,log){
   }
   e.dataset.id=m.id;
   if(m.user===me)e.append(h('small',{},h('a',{href:'#',textContent:'Delete',onclick:run(async ev=>{ev.preventDefault();if(confirm('Delete this message for everyone?')){await call('/chat/'+open+'/delete','POST',{msg:m.id});e.remove()}})})));
-  if(m.user!==me)e.append(h('small',{},h('a',{href:'#',textContent:'Report',onclick:run(async ev=>{ev.preventDefault();const why=prompt('What’s wrong with this message?');if(why){await call('/profile/'+encodeURIComponent(m.user)+'/report','POST',{reason:(why.slice(0,180)+' | Message: '+(m.text||m.fname)).slice(0,500)});alert('Report sent')}})})));
+  if(m.user!==me)e.append(h('small',{},h('a',{href:'#',textContent:'Report',onclick:run(async ev=>{ev.preventDefault();const why=prompt('What’s wrong with this message?');if(why){await call('/profile/'+encodeURIComponent(m.user)+'/report','POST',{reason:why.slice(0,500),chat:open,msg:m.id});alert('Report sent')}})})));
   return e;
 }
 async function upload(file){
