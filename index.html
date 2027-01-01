@@ -58,7 +58,7 @@ function aprycolApps(){
 if(!window.OWN_DOCK)addEventListener('DOMContentLoaded',()=>{const bar=document.createElement('div');bar.id='dock';
   for(const n of Object.keys(ICONPATH)){const b=icon(n,ICONPATH[n]);if(APPURL[n]&&new URL(APPURL[n]).hostname===location.hostname)b.className='on';b.onclick=()=>n==='Apps'?aprycolApps():location.assign(APPURL[n]);bar.append(b)}document.body.append(bar)});
 </script>
-<style>.face>img{width:100%;height:100%;border-radius:50%;object-fit:cover}</style></head><body><header><a class="mark" href="https://aprycol.com" aria-label="Aprycol"><span class="logo"></span>Skychat</a><span id="top"></span></header><div id="line"></div><main id="app"></main>
+<style>.face>img{width:100%;height:100%;border-radius:50%;object-fit:cover}</style><style>.tiny{width:18px;height:18px;border-radius:50%;object-fit:cover;vertical-align:middle;margin-right:5px}#top{display:flex;gap:8px}</style></head><body><header><a class="mark" href="https://aprycol.com" aria-label="Aprycol"><span class="logo"></span>Skychat</a><span id="top"></span></header><div id="line"></div><main id="app"></main>
 <script>
 const API='https://smartlist-api.evnhck-32.workers.dev',SITEKEY='3b16925a-385e-4e90-be04-979a440c28b2',MB=1048576;
 const DEFAULT_PFP='data:image/jpeg;base64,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';
@@ -107,15 +107,17 @@ function login(){
 const label=c=>c.grp?c.name:c.members||'Empty chat';
 const seen=()=>JSON.parse(localStorage.getItem('seen:'+me)||'{}');
 const mark=(id,last)=>localStorage.setItem('seen:'+me,JSON.stringify({...seen(),[id]:last}));
+let faces={};navigator.serviceWorker?.register('sw.js').catch(()=>{});
+const notify=async(title,body)=>{const r=await navigator.serviceWorker?.getRegistration().catch(()=>null);if(r)r.showNotification(title,{body});else new Notification(title,{body})};
 let kids=[];const online={},notified={},search=h('input',{type:'search',placeholder:'Search chats',ariaLabel:'Search chats'});
 async function drawList(){
   const d=await call('/chat'),read=seen();
-  const unread=d.chats.filter(c=>c.last>(read[c.id]||0)&&open!==c.id);
+  const unread=d.chats.filter(c=>c.last>(read[c.id]||0)&&(open!==c.id||document.hidden));
   document.title=(unread.length?'('+unread.length+') ':'')+'Aprycol Skychat';
-  for(const c of unread)if(document.hidden&&window.Notification?.permission==='granted'&&notified[c.id]!==c.last){notified[c.id]=c.last;new Notification(label(c),{body:c.preview||'New message'})}
+  for(const c of unread)if(document.hidden&&window.Notification?.permission==='granted'&&notified[c.id]!==c.last){notified[c.id]=c.last;notify(label(c),c.preview||'New message')}
   for(const c of d.chats)online[c.id]=c.online;
   const match=c=>label(c).toLowerCase().includes(search.value.toLowerCase());
-  const item=c=>h('button',{type:'button',className:'chat'+(open===c.id?' on':''),onclick:run(()=>show(c))},h('span',{className:'face'+(c.online?' on':''),title:c.online?'Online':'Offline'},h('img',{src:DEFAULT_PFP,alt:''})),
+  const item=c=>h('button',{type:'button',className:'chat'+(open===c.id?' on':''),onclick:run(()=>show(c))},h('span',{className:'face'+(c.online?' on':''),title:c.online?'Online':'Offline'},h('img',{src:(c.grp!==1&&c.avatar)||DEFAULT_PFP,alt:''})),
     h('span',{className:'who'},h('strong',{textContent:label(c)}),h('small',{textContent:c.preview||(c.grp?c.members||'':'')})),c.last>(read[c.id]||0)&&open!==c.id&&h('span',{className:'dot',title:'Unread'}));
   search.oninput=()=>drawList();const typing=document.activeElement===search;
   fill($('list'),btn('New chat',newChat,'main'),search,...d.chats.filter(match).map(item),!d.chats.length&&h('p',{textContent:'No chats yet.'}),
@@ -132,7 +134,7 @@ async function home(){
   me=(await call('/me')).name;
   const s=await call('/social');kids=s.organizer?.id===s.me?s.family.filter(p=>p.young&&p.status==='ok'):[];
   app.className='';fill(app,h('aside',{id:'list'}),h('section',{id:'view'}));
-  fill($('top'),btn('Log out',async()=>{await call('/logout','POST').catch(()=>{});forget();login()}));
+  fill($('top'),window.Notification&&Notification.permission!=='granted'&&btn('🔔 Alerts',async()=>{const p=await Notification.requestPermission();alert(p==='granted'?'Notifications are on.':'Notifications are blocked in your browser settings.')}),btn('Log out',async()=>{await call('/logout','POST').catch(()=>{});forget();login()}));
   await welcome();
   listTimer=setInterval(()=>{if($('list'))drawList().catch(()=>{})},10000);
 }
@@ -159,7 +161,7 @@ async function profile(name){
 }
 function bubble(m,log){
   const when=new Date(m.created*1000),today=when.toDateString()===new Date().toDateString();
-  const e=h('div',{className:'msg'+(m.user===me?' me':'')},h('small',{textContent:m.user+' · '+when.toLocaleString([],today?{hour:'numeric',minute:'2-digit'}:{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}),...linked(m.text||''));
+  const e=h('div',{className:'msg'+(m.user===me?' me':'')},h('small',{},h('img',{src:faces[m.user]||DEFAULT_PFP,alt:'',className:'tiny'}),m.user+' · '+when.toLocaleString([],today?{hour:'numeric',minute:'2-digit'}:{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})),...linked(m.text||''));
   if(m.fname){
     if(/^image\/(png|jpeg|gif|webp)$/.test(m.ftype)&&m.size<10*MB){const img=h('img',{alt:m.fname,onclick:()=>popup('view',h('img',{src:img.src,alt:m.fname})),onload:()=>log.scrollTop=log.scrollHeight});e.append(img);blob(m.id).then(u=>img.src=u).catch(()=>img.remove())}
     e.append(btn('Download '+m.fname+' ('+(m.size<MB?Math.ceil(m.size/1024)+' KB':(m.size/MB).toFixed(1)+' MB')+')',async()=>{const a=h('a',{href:await blob(m.id),download:m.fname});document.body.append(a);a.click();a.remove()}));
@@ -195,7 +197,7 @@ async function show(c){
   let day='',mine=0;
   const fetchNew=async()=>{const d=await call('/chat/'+c.id+'?after='+last);if(open!==c.id)return;
     const bottom=!last||log.scrollHeight-log.scrollTop-log.clientHeight<80;
-    for(const m of d.msgs){last=m.id;const on=new Date(m.created*1000).toDateString();if(on!==day){day=on;log.append(h('div',{className:'day',textContent:on===new Date().toDateString()?'Today':on}))}if(m.user===me)mine=m.id;log.append(bubble(m,log))}
+    faces=d.faces||{};for(const m of d.msgs){last=m.id;const on=new Date(m.created*1000).toDateString();if(on!==day){day=on;log.append(h('div',{className:'day',textContent:on===new Date().toDateString()?'Today':on}))}if(m.user===me)mine=m.id;log.append(bubble(m,log))}
     if(d.alive)for(const el of log.querySelectorAll('[data-id]'))if(!d.alive.includes(Number(el.dataset.id)))el.remove();
     status.textContent=d.typing?.length?d.typing.join(', ')+' typing…':c.grp===1?(online[c.id]?online[c.id]+' online':''):online[c.id]?'Online':'Offline';
     receipt.textContent=mine&&d.read>=mine&&d.alive?.includes(mine)?'Seen':'';log.append(receipt);
