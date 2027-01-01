@@ -58,7 +58,22 @@ function aprycolApps(){
 if(!window.OWN_DOCK)addEventListener('DOMContentLoaded',()=>{const bar=document.createElement('div');bar.id='dock';
   for(const n of Object.keys(ICONPATH)){const b=icon(n,ICONPATH[n]);if(APPURL[n]&&new URL(APPURL[n]).hostname===location.hostname)b.className='on';b.onclick=()=>n==='Apps'?aprycolApps():location.assign(APPURL[n]);bar.append(b)}document.body.append(bar)});
 </script>
-<style>.face>img{width:100%;height:100%;border-radius:50%;object-fit:cover}</style><style>.tiny{width:18px;height:18px;border-radius:50%;object-fit:cover;vertical-align:middle;margin-right:5px}#top{display:flex;gap:8px}</style></head><body><header><a class="mark" href="https://aprycol.com" aria-label="Aprycol"><span class="logo"></span>Skychat</a><span id="top"></span></header><div id="line"></div><main id="app"></main>
+<style>.face>img{width:100%;height:100%;border-radius:50%;object-fit:cover}</style><style>.tiny{width:18px;height:18px;border-radius:50%;object-fit:cover;vertical-align:middle;margin-right:5px}#top{display:flex;gap:8px}</style><style>
+body{background:radial-gradient(60vmax 45vmax at 0 0,#c8b2eb3a,transparent 70%),radial-gradient(55vmax 45vmax at 100% 40%,#9fd7f230,transparent 70%),radial-gradient(55vmax 40vmax at 30% 110%,#f2b4c82e,transparent 70%),var(--bg) fixed!important}
+main:not(.center){gap:12px;padding:12px;max-width:1180px;width:100%;margin:0 auto}main:not(.center) aside,main:not(.center) section{border-radius:24px!important;border:1px solid var(--edge)!important;background:color-mix(in srgb,var(--card) 60%,transparent)!important;backdrop-filter:blur(24px)}
+aside>.main{border-radius:16px;background:linear-gradient(120deg,#9fd7f2,#c8b2eb,#f2b4c8);border:0;color:#17131c}aside input[type=search]{border-radius:99px}
+.chat{padding:10px!important;border-radius:18px!important}.chat .face{width:46px;height:46px}.chat.on{background:linear-gradient(120deg,#9fd7f22e,#c8b2eb3d)!important}
+.top{padding-bottom:10px;border-bottom:1px solid var(--edge)}.top strong{font-size:1.15rem}
+.msg{border:0!important;border-radius:22px 22px 22px 6px!important;padding:10px 15px!important;box-shadow:0 2px 10px #0002}
+.msg.me{border-radius:22px 22px 6px 22px!important;background:linear-gradient(135deg,#9fd7f2,#c8b2eb)!important;color:#17131c}.msg.me small{color:#3c3550}
+.msg.gone{background:none!important;border:1px dashed var(--muted)!important;color:var(--muted)!important;font-style:italic;box-shadow:none}
+.send{padding:6px;border-radius:99px;border:1px solid var(--edge);background:var(--card)}.send input[name=text]{border:0!important;background:none!important;box-shadow:none!important}.send .main{border-radius:99px;background:linear-gradient(120deg,#9fd7f2,#c8b2eb);color:#17131c;border:0}
+.clip,.lockbtn{border:0;background:none;border-radius:50%;width:42px;padding:0;flex:none}.lockbtn.on{background:#c8b2eb55!important}
+.secret{font-weight:700;user-select:none;-webkit-user-select:none;white-space:pre-wrap;letter-spacing:.02em}.hold{touch-action:none;-webkit-touch-callout:none;margin-top:6px;min-height:36px;color:var(--fg)}
+#nudge{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;padding:10px 16px;background:linear-gradient(90deg,#9fd7f233,#c8b2eb44,#f2b4c833);text-align:center}
+@media(max-width:700px){main:not(.center){padding:8px;gap:0}}
+.msg img.tiny{display:inline-block;margin:0 5px 0 0;border-radius:50%;width:18px;height:18px}
+</style></head><body><header><a class="mark" href="https://aprycol.com" aria-label="Aprycol"><span class="logo"></span>Skychat</a><span id="top"></span></header><div id="line"></div><main id="app"></main>
 <script>
 const API='https://smartlist-api.evnhck-32.workers.dev',SITEKEY='3b16925a-385e-4e90-be04-979a440c28b2',MB=1048576;
 const DEFAULT_PFP='data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAQDAwMDAgQDAwMEBAQFBgoGBgUFBgwICQcKDgwPDg4MDQ0PERYTDxAVEQ0NExoTFRcYGRkZDxIbHRsYHRYYGRj/2wBDAQQEBAYFBgsGBgsYEA0QGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBj/wAARCACAAIADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD7hBpwOKZSg101KVzxEyQGlqMGnA8V51WjYpMcDTwaZRXJKJSdiZWqRWquDT1auedM6qVUsg0pAaolang1zSjY74VLkckWe1UpoPatPg9aieMGnGdjqp1GjBmgx2qm8ZBrfmgznis+aD2rrp1D0qNe5mUVNJEQahIxXSnc607m2rg0+qEU3SraODX0coWPzyUbEgOKdmmg5ornqU7iJAadmowaiuLyG1iLysBgZ64rz54dt2ii4pvRFmnA1zM/iZyxFtGuPUip9K1e7u70QzCMqQeVXBHGameX1Yxc30G3yuzOiDVIrVnxSXk1qlxBCjKy527sEHvSpfosgjuEaB/9vp+defUoM64OUdzTBp2c8GoFb3qQGuOULHZTqXB0yKqSw5HSrwNNZQRUqVjphNoxJoPaqMkWO1dBLDmqE0HWuqnVPRo1zFim561eim96xlYirMUuO9fe1Kdz5edM20kyOtSg5rMimq5HLkVxThY5ZQsF5dJZ2bzuQMcDPrXE3d/NfXPmSMdoPyr6e/1rb8WSuLG2RT8rSHP5Vy6nmtsPCNr9T1sHhl7D2nVluPmtrQhjU0P1/wDQTWPCM1t6KMagh+v/AKCayxcl7OSPGxEv3ljqdI/5A0H0P86tTQxTxGOZA6n1qppB/wCJNB9D/Or9eC1Y9C5jMJdKmCOxe0Y4Vj1Q/wCFaSt3p88KXFu8MgyrDFZmnSOsb2sp+eBtn4dq5a9JPVA3y6moGp4NV1apVavPnCx0U6tx5UEcVXkiBB4qwDQQGFZptHXCdjz8jFKCQaldKiIxX6cnc45QsTxy471din96ygcGpo5MGs5wuc84XL2pWo1HTTDkb1IdT7iuOmhlt52hmUq69RXYRTe9R6jDbz2pkkQF1U7T0/WvKxbqUY+0g9j0MsxKpv2FRaPYxLOJzbiQqcHpWxpIxfLkev8AI1BbgCIIelX7BAt0CPU/yNfPf2jVxFeKltdHn4/L3Co6sXpubukHOjQ/Q/zq7VHSP+QNB9D/ADq9mvSlAB2ayXHl+IpcdHiBP1rUrLb95r0rjokYX8a5qkdGTP4WWgakVqhpwNcMo3MYTaLCtTwarhqkVq5pwO6lVOVkjqs8eK0mSq7x+1ffwmepVomeVIpo61ZeOoGXBroUrnnzptD0kIPWmXMpeRI88Yz+tNqSKNJpRG7BSeFY9AfevOzWjKphpKG5WFahVUmEfGK0rE/vQfc/yNZ7RyQyGORSrDqDVu0bawPv/Q18Thl+/h6r8zvxavSl6M3tI/5A0H0P86vVnaO3/Emg+h/nWhX07R4gkkgiiLtzjoPWs+FCgZn++7bmqxPKCQq847+lQg1nOldHPVqJ6IkBpaYDTga8+pSsZXHA08NUdKDXPKJpGVjLIBqNkpytT+CK+rjK59lKNym8dVnjrRZKgeOt4TOOrRuZrJTKuyR+1Ph0yab5m/dp6nqfoK39okrs86pSsVBcS7AjNuUdAwzipYpQB2z7VppptrGPubm9X5/SpBaRYxlgPbArzKlDCup7RQ977iXUny8t9CtZXVzBaJbpLGFXodmT/Or6XMjph5C3r2qudNgb7skqn65phsryL5oJllH91+DTfJ2OSpTk+pfBzS1QivAJfJnRoZPRuh/GrqtmpaTOKUXHceDTgcUylBrmqUriTJAaWowacDXnVKVikzGV6lVqpq2KmV67qOIPvpQLXWmMtIrU5E+03KWwPBG5yP7vp+PT8671UVrnPUtFXY6ztfOfz3H7ofcH973+lX2Wp9gCgKAAOABTSKxc3J3Z5s1zalcrTCMVOy1GRVpnLKAwHFPVqYRikBxTMmiSaCG6i8udAw7HuPpWbum0+4WCdt8Lf6uX09jWiGomijubZoJRlW7+h9ai1tUZTpqSsNVsin1l2kskbvaTf6yI4z6jtWgjgitGrq5584OLsSg0oNNornqU0yUzBpwYg02ivHTsfopOr1e0gBkmuD/G+0fQVlbtqk+grX0kbdHg9Suf1rsp1m0cWL2SNIGgjNMBpwNdSlc4GhpHrTGWpiMimkYq0yJRK5FMK+lTstMIrRM55QIaeGpCtNqjFoztVHk3sF2Ojfu2/p/n2qWKam6yN2kMe6sCKoRTcA5rajHmTRzVoX1NxJAakBzWbFN71cjkzUzhY4pQsf/Z';
@@ -69,7 +84,7 @@ const fill=(el,...k)=>el.replaceChildren(...k.filter(Boolean));
 const run=f=>async(...a)=>{try{await f(...a)}catch(e){alert(e.message)}};
 const btn=(t,f,c='')=>h('button',{type:'button',textContent:t,className:c,onclick:run(f)});
 const stop=()=>{clearInterval(timer);open=''};
-const center=(...k)=>{stop();clearInterval(listTimer);app.className='center';fill($('top'));fill(app,...k)};
+const center=(...k)=>{document.getElementById('nudge')?.remove();stop();clearInterval(listTimer);app.className='center';fill($('top'));fill(app,...k)};
 const forget=()=>{token=null;localStorage.removeItem('token')};
 const askOtp=()=>new Promise(done=>{
   const i=Object.assign(document.createElement('input'),{placeholder:'6-digit code',inputMode:'numeric',maxLength:7,autocomplete:'one-time-code'}),d=document.createElement('dialog'),f=document.createElement('form'),ok=document.createElement('button'),no=document.createElement('button'),p=document.createElement('p');
@@ -109,16 +124,24 @@ const seen=()=>JSON.parse(localStorage.getItem('seen:'+me)||'{}');
 const mark=(id,last)=>localStorage.setItem('seen:'+me,JSON.stringify({...seen(),[id]:last}));
 let faces={};navigator.serviceWorker?.register('sw.js').catch(()=>{});
 const notify=async(title,body)=>{const r=await navigator.serviceWorker?.getRegistration().catch(()=>null);if(r)r.showNotification(title,{body});else new Notification(title,{body})};
-let kids=[];const online={},notified={},search=h('input',{type:'search',placeholder:'Search chats',ariaLabel:'Search chats'});
+const pv=t=>t?.startsWith('locked:')?'🔒 Encrypted message':t;
+let kids=[];
+function nudge(){
+  document.getElementById('nudge')?.remove();
+  const p=window.Notification?.permission;if(p==='granted'||Date.now()-localStorage.getItem('nudged')<864e5)return;
+  const bar=h('div',{id:'nudge'},h('span',{textContent:p==='denied'?'Notifications are blocked. Allow them in your browser settings so you don’t miss messages.':p?'Don’t miss a message. Turn on notifications.':'To get notifications on iPhone, add Skychat to your Home Screen.'}),
+    p==='default'&&btn('Turn on',async()=>{await Notification.requestPermission();nudge()},'main'),btn('Later',()=>{localStorage.setItem('nudged',Date.now());bar.remove()}));
+  app.before(bar);
+}const online={},notified={},search=h('input',{type:'search',placeholder:'Search chats',ariaLabel:'Search chats'});
 async function drawList(){
   const d=await call('/chat'),read=seen();
   const unread=d.chats.filter(c=>c.last>(read[c.id]||0)&&(open!==c.id||document.hidden));
   document.title=(unread.length?'('+unread.length+') ':'')+'Aprycol Skychat';
-  for(const c of unread)if(document.hidden&&window.Notification?.permission==='granted'&&notified[c.id]!==c.last){notified[c.id]=c.last;notify(label(c),c.preview||'New message')}
+  for(const c of unread)if(document.hidden&&window.Notification?.permission==='granted'&&notified[c.id]!==c.last){notified[c.id]=c.last;notify(label(c),pv(c.preview)||'New message')}
   for(const c of d.chats)online[c.id]=c.online;
   const match=c=>label(c).toLowerCase().includes(search.value.toLowerCase());
   const item=c=>h('button',{type:'button',className:'chat'+(open===c.id?' on':''),onclick:run(()=>show(c))},h('span',{className:'face'+(c.online?' on':''),title:c.online?'Online':'Offline'},h('img',{src:(c.grp!==1&&c.avatar)||DEFAULT_PFP,alt:''})),
-    h('span',{className:'who'},h('strong',{textContent:label(c)}),h('small',{textContent:c.preview||(c.grp?c.members||'':'')})),c.last>(read[c.id]||0)&&open!==c.id&&h('span',{className:'dot',title:'Unread'}));
+    h('span',{className:'who'},h('strong',{textContent:label(c)}),h('small',{textContent:pv(c.preview)||(c.grp?c.members||'':'')})),c.last>(read[c.id]||0)&&open!==c.id&&h('span',{className:'dot',title:'Unread'}));
   search.oninput=()=>drawList();const typing=document.activeElement===search;
   fill($('list'),btn('New chat',newChat,'main'),search,...d.chats.filter(match).map(item),!d.chats.length&&h('p',{textContent:'No chats yet.'}),
     d.watched.length>0&&h('p',{textContent:'Family oversight (read only)'}),...d.watched.map(item),
@@ -135,7 +158,7 @@ async function home(){
   const s=await call('/social');kids=s.organizer?.id===s.me?s.family.filter(p=>p.young&&p.status==='ok'):[];
   app.className='';fill(app,h('aside',{id:'list'}),h('section',{id:'view'}));
   fill($('top'),window.Notification&&Notification.permission!=='granted'&&btn('🔔 Alerts',async()=>{const p=await Notification.requestPermission();alert(p==='granted'?'Notifications are on.':'Notifications are blocked in your browser settings.')}),btn('Log out',async()=>{await call('/logout','POST').catch(()=>{});forget();login()}));
-  await welcome();
+  await welcome();nudge();
   listTimer=setInterval(()=>{if($('list'))drawList().catch(()=>{})},10000);
 }
 async function newChat(){
@@ -159,7 +182,33 @@ async function profile(name){
     btn(p.blocked?'Unblock':'Block',async()=>{if(!p.blocked&&!confirm('Block '+name+'? They won’t be able to message you.'))return;await call(url+(p.blocked?'/unblock':'/block'),'POST');d.close();await welcome()}),
     btn('Report',async()=>{const reason=prompt('Why are you reporting '+name+'?');if(reason){await call(url+'/report','POST',{reason});alert('Report sent')}})));
 }
+const b64=a=>btoa(String.fromCharCode(...new Uint8Array(a))),un=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
+const keyFrom=async(pass,salt)=>crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:150000,hash:'SHA-256'},await crypto.subtle.importKey('raw',new TextEncoder().encode(pass),'PBKDF2',false,['deriveKey']),{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+async function seal(text){
+  const pass=prompt('Passcode for this message (at least 6 characters). Tell them the passcode some other way.');if(!pass)return null;
+  if(pass.length<6)throw Error('Use at least 6 characters.');
+  const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
+  const data=await crypto.subtle.encrypt({name:'AES-GCM',iv},await keyFrom(pass,salt),new TextEncoder().encode(text.slice(0,1000)));
+  return 'locked:'+[salt,iv,data].map(b64).join('.');
+}
+function markGone(e){const mine=e.classList.contains('me');e.className='msg gone'+(mine?' me':'');e.replaceChildren('🚫 '+(mine?'You deleted a message':'This message was deleted'))}
+// Encrypted text shows only while the button is held.
+function secret(m){
+  let plain='';const out=h('div',{className:'secret',textContent:'•••••• ••••'});
+  const hide=()=>out.textContent='•••••• ••••';
+  const b=h('button',{type:'button',className:'hold',textContent:'🔒 Unlock',onclick:run(async()=>{
+    if(plain)return;const pass=prompt('Enter the passcode');if(!pass)return;
+    try{const [salt,iv,data]=m.text.slice(7).split('.').map(un);plain=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv},await keyFrom(pass,salt),data))}catch{throw Error('Wrong passcode.')}
+    b.textContent='👁 Hold to read';if(m.user!==me)await call('/chat/'+open+'/opened','POST',{msg:m.id})}),
+    onpointerdown:()=>{if(plain)out.textContent=plain},onpointerup:hide,onpointerleave:hide,onpointercancel:hide,oncontextmenu:e=>e.preventDefault()});
+  addEventListener('blur',hide);return [out,b];
+}
 function bubble(m,log){
+  if(m.ftype==='notice'){const n=h('div',{className:'day',textContent:'🔓 '+(m.user===me?'You':m.user)+' '+m.text});n.dataset.id=m.id;return n}
+  if(m.ftype==='deleted'){const e=h('div',{className:'msg'+(m.user===me?' me':'')});e.dataset.id=m.id;markGone(e);return e}
+  const locked=m.text?.startsWith('locked:'),e=plainBubble(locked?{...m,text:''}:m,log);if(locked)e.append(...secret(m));return e;
+}
+function plainBubble(m,log){
   const when=new Date(m.created*1000),today=when.toDateString()===new Date().toDateString();
   const e=h('div',{className:'msg'+(m.user===me?' me':'')},h('small',{},h('img',{src:faces[m.user]||DEFAULT_PFP,alt:'',className:'tiny'}),m.user+' · '+when.toLocaleString([],today?{hour:'numeric',minute:'2-digit'}:{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})),...linked(m.text||''));
   if(m.fname){
@@ -167,7 +216,7 @@ function bubble(m,log){
     e.append(btn('Download '+m.fname+' ('+(m.size<MB?Math.ceil(m.size/1024)+' KB':(m.size/MB).toFixed(1)+' MB')+')',async()=>{const a=h('a',{href:await blob(m.id),download:m.fname});document.body.append(a);a.click();a.remove()}));
   }
   e.dataset.id=m.id;
-  if(m.user===me)e.append(h('small',{},h('a',{href:'#',textContent:'Delete',onclick:run(async ev=>{ev.preventDefault();if(confirm('Delete this message for everyone?')){await call('/chat/'+open+'/delete','POST',{msg:m.id});e.remove()}})})));
+  if(m.user===me)e.append(h('small',{},h('a',{href:'#',textContent:'Delete',onclick:run(async ev=>{ev.preventDefault();if(confirm('Delete this message for everyone?')){await call('/chat/'+open+'/delete','POST',{msg:m.id});markGone(e)}})})));
   if(m.user!==me)e.append(h('small',{},h('a',{href:'#',textContent:'Report',onclick:run(async ev=>{ev.preventDefault();const why=prompt('What’s wrong with this message?');if(why){await call('/profile/'+encodeURIComponent(m.user)+'/report','POST',{reason:why.slice(0,500),chat:open,msg:m.id});alert('Report sent')}})})));
   return e;
 }
@@ -194,10 +243,15 @@ async function show(c){
   const status=h('span',{className:'status'}),receipt=h('div',{className:'day'}),other=c.members||'';
   let sentTyping=0;text.oninput=()=>{if(Date.now()-sentTyping>3000){sentTyping=Date.now();call('/chat/'+c.id+'/typing','POST').catch(()=>{})}};
   text.onpaste=e=>{if(e.clipboardData.files[0]){e.preventDefault();file.files=e.clipboardData.files;file.onchange()}};
-  let day='',mine=0;
+  let day='',mine=0,sealing=false;
+  const lock=h('button',{type:'button',className:'lockbtn',textContent:'🔓',title:'Send as encrypted',ariaLabel:'Send as encrypted',hidden:true,onclick:()=>setLock(!sealing)});
+  form.querySelector('.send').insertBefore(lock,text); // after lock exists
+  function setLock(on){sealing=on;lock.textContent=on?'🔒':'🔓';lock.classList.toggle('on',on);text.placeholder=on?'Encrypted message':'Message'}
   const fetchNew=async()=>{const d=await call('/chat/'+c.id+'?after='+last);if(open!==c.id)return;
     const bottom=!last||log.scrollHeight-log.scrollTop-log.clientHeight<80;
     faces=d.faces||{};for(const m of d.msgs){last=m.id;const on=new Date(m.created*1000).toDateString();if(on!==day){day=on;log.append(h('div',{className:'day',textContent:on===new Date().toDateString()?'Today':on}))}if(m.user===me)mine=m.id;log.append(bubble(m,log))}
+    if(d.gone)for(const el of log.querySelectorAll('[data-id]'))if(d.gone.includes(Number(el.dataset.id))&&!el.classList.contains('gone'))markGone(el);
+    lock.hidden=!d.canLock;if(lock.hidden)setLock(false);
     if(d.alive)for(const el of log.querySelectorAll('[data-id]'))if(!d.alive.includes(Number(el.dataset.id)))el.remove();
     status.textContent=d.typing?.length?d.typing.join(', ')+' typing…':c.grp===1?(online[c.id]?online[c.id]+' online':''):online[c.id]?'Online':'Offline';
     receipt.textContent=mine&&d.read>=mine&&d.alive?.includes(mine)?'Seen':'';log.append(receipt);
@@ -205,7 +259,7 @@ async function show(c){
   const pull=()=>busy||=fetchNew().finally(()=>busy=null);
   form.onsubmit=e=>{e.preventDefault();if(send.disabled||(!text.value.trim()&&!file.files[0]))return;run(async()=>{
     send.disabled=true;send.textContent=file.files[0]?'Uploading…':'Sending…';
-    try{await call('/chat/'+c.id,'POST',{text:text.value,...(file.files[0]?await upload(file.files[0]):{})});form.reset();file.onchange();await busy;await pull();log.scrollTop=log.scrollHeight}
+    try{await call('/chat/'+c.id,'POST',{text:sealing&&text.value.trim()?await seal(text.value).then(x=>{if(x===null)throw Error('Not sent.');return x}):text.value,...(file.files[0]?await upload(file.files[0]):{})});form.reset();file.onchange();await busy;await pull();log.scrollTop=log.scrollHeight}
     finally{send.disabled=false;send.textContent='Send'}})()};
   fill($('view'),h('div',{className:'top'},btn('‹',welcome,'back'),h('strong',{},label(c),status),c.grp!==1&&other&&!other.includes(',')&&btn('Profile',()=>profile(other)),c.grp===1&&btn('Leave',async()=>{if(confirm('Leave this group?')){await call('/chat/'+c.id+'/leave','POST');await welcome()}})),
     c.grp===1&&h('div',{className:'tools'},...(c.members||'').split(', ').filter(Boolean).map(n=>btn(n,()=>profile(n)))),log,form);
